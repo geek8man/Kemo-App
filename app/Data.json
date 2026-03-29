@@ -1,0 +1,53 @@
+{
+  "lectures": [
+    {
+      "id": 1,
+      "name": "English",
+      "room": "126",
+      "time": "08:00",
+      "day": "الأحد"
+    },
+    {
+      "id": 2,
+      "name": "Mathematics",
+      "room": "204",
+      "time": "10:00",
+      "day": "الإثنين"
+    },
+    {
+      "id": 3,
+      "name": "Physics",
+      "room": "Hall A",
+      "time": "14:00",
+      "day": "الثلاثاء"
+    },
+    {
+      "id": 4,
+      "name": "Data Structures",
+      "room": "310",
+      "time": "16:00",
+      "day": "الإربعاء"
+    },
+    {
+      "id": 5,
+      "name": "Arabic",
+      "room": "101",
+      "time": "09:00",
+      "day": "الخميس"
+    },
+    {
+      "id": 6,
+      "name": "Network Security",
+      "room": "Lab 5",
+      "time": "11:00",
+      "day": "الجمعة"
+    },
+    {
+      "id": 7,
+      "name": "Database",
+      "room": "202",
+      "time": "13:00",
+      "day": "السبت"
+    }
+  ]
+}

@@ -1,24 +1,43 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import * as NavigationBar from 'expo-navigation-bar';
+import { useEffect } from 'react';
+import { StatusBar } from 'react-native';
+import { SafeAreaView } from "react-native-safe-area-context";
+import Lectures from './Lectures.jsx';
+const Tab = createMaterialTopTabNavigator();
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+
+  useEffect(() => {
+    NavigationBar.setButtonStyleAsync("dark");
+  }, []);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#ffffff" }} >
+      <StatusBar
+        barStyle="dark-content"
+      />
+      <Tab.Navigator
+        screenOptions={
+
+          {
+            swipeEnabled: false,
+            tabBarIndicatorStyle: {
+              backgroundColor: '#000000',
+            },
+            tabBarStyle: {
+              backgroundColor: "#ffffff",
+              marginTop: 20,
+              elevation: 0,      // Android
+              shadowOpacity: 0,  // iOS
+              flexDirection: 'row-reverse'
+            }
+          }
+        }>
+        <Tab.Screen name="المحاضرات" component={Lectures} />
+        {/* <Tab.Screen name="الأحداث" component={Events} /> */}
+      </Tab.Navigator>
+    </SafeAreaView>
+  )
 }
+
